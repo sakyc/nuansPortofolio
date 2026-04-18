@@ -17,7 +17,7 @@ const projects = [
     image: '/nuans-presens.png',
     deviceType: 'iphone' as const,
     technologies: ['Express.js', 'Next.js', 'MySQL', 'TypeScript'],
-    link: 'https://v0-nuans-presens-fe.vercel.app/',
+    link: 'https://nuans-presens-fe.vercel.app/',
     className: 'md:col-span-1',
   },
   {

@@ -1,11 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   const navLinks = [
     { label: 'Home', href: '#home' },
@@ -15,16 +16,27 @@ export function Navbar() {
     { label: 'Contact', href: '#contact' },
   ];
 
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
     <motion.nav
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
-      className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-background/80 border-b border-white/10"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled ? 'backdrop-blur-md bg-background/80 border-b border-[#F0D5C0]' : 'bg-transparent border-transparent'
+      }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
         {/* Logo */}
-        <Link href="#home" className="text-xl font-bold text-white hover:text-slate-300 transition">
+        <Link href="#home" className="text-xl font-bold text-[#E8472E] hover:text-[#c73d27] transition">
           Nuansua
         </Link>
 
@@ -35,7 +47,7 @@ export function Navbar() {
               key={link.label}
               href={link.href}
               whileHover={{ y: -2 }}
-              className="text-slate-300 hover:text-white transition-colors text-sm font-medium"
+              className="text-[#1C1C1C] hover:text-[#E8472E] transition-colors text-sm font-medium"
             >
               {link.label}
             </motion.a>
@@ -47,7 +59,7 @@ export function Navbar() {
           href="#contact"
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          className="hidden md:block px-6 py-2 bg-white text-background font-semibold rounded-lg hover:bg-slate-200 transition-colors text-sm"
+          className="hidden md:block px-6 py-2 bg-[#E8472E] text-white font-semibold rounded-lg hover:bg-[#c73d27] transition-colors text-sm"
         >
           Hire Me
         </motion.a>
@@ -55,10 +67,10 @@ export function Navbar() {
         {/* Mobile Menu Button */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 rounded-lg hover:bg-slate-800 transition"
+          className="md:hidden p-2 rounded-lg hover:bg-[#F5A623]/10 transition"
         >
           <svg
-            className="w-6 h-6 text-white"
+            className="w-6 h-6 text-[#1C1C1C]"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -88,7 +100,7 @@ export function Navbar() {
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: 'auto' }}
           exit={{ opacity: 0, height: 0 }}
-          className="md:hidden backdrop-blur-md bg-background/95 border-t border-white/10 px-4 py-4"
+          className="md:hidden backdrop-blur-md bg-[#FDF6F0]/95 border-t border-[#F0D5C0] px-4 py-4"
         >
           <div className="space-y-3">
             {navLinks.map((link) => (
@@ -96,7 +108,7 @@ export function Navbar() {
                 key={link.label}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-4 py-2 text-slate-300 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
+                className="block px-4 py-2 text-[#1C1C1C] hover:text-[#E8472E] hover:bg-[#F5A623]/10 rounded-lg transition"
               >
                 {link.label}
               </a>
@@ -105,7 +117,7 @@ export function Navbar() {
               href="#contact"
               onClick={() => setMobileMenuOpen(false)}
               whileHover={{ scale: 1.02 }}
-              className="block px-4 py-2 bg-white text-background font-semibold rounded-lg text-center hover:bg-slate-200 transition"
+              className="block px-4 py-2 bg-[#E8472E] text-white font-semibold rounded-lg text-center hover:bg-[#c73d27] transition"
             >
               Hire Me
             </motion.a>

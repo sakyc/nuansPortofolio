@@ -7,8 +7,8 @@ const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'Developer Portfolio | Premium Web Projects',
-  description: 'Explore a collection of innovative web projects built with modern technologies. NuansPresens, Al-Quran Digital, and LarisKas POS system.',
+  title: 'Rifki Muhammad Fadhil | Full-Stack Developer',
+  description: 'Premium portfolio showcasing innovative web and mobile projects. Full-stack developer specializing in React, Next.js, and modern web technologies.',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -34,7 +34,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   userScalable: true,
-  colorScheme: 'dark',
+  colorScheme: 'light',
+  themeColor: '#E8472E',
 }
 
 export default function RootLayout({
@@ -43,7 +44,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="dark bg-background">
+    <html lang="en" className="bg-background">
       <body className="font-sans antialiased bg-background text-foreground">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

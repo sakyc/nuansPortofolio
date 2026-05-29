@@ -25,6 +25,25 @@ export function ProjectCard({
   className = '',
 }: ProjectCardProps) {
   const [isHovered, setIsHovered] = useState(false);
+  const [tiltStyle, setTiltStyle] = useState({ rotateX: 0, rotateY: 0 });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const mouseX = e.clientX - rect.left;
+    const mouseY = e.clientY - rect.top;
+
+    const rotateY = ((mouseX - centerX) / centerX) * 8;
+    const rotateX = ((centerY - mouseY) / centerY) * 8;
+
+    setTiltStyle({ rotateX, rotateY });
+  };
+
+  const handleMouseLeave = () => {
+    setTiltStyle({ rotateX: 0, rotateY: 0 });
+    setIsHovered(false);
+  };
 
   return (
     <motion.div
@@ -32,18 +51,24 @@ export function ProjectCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6 }}
-      className={`relative group cursor-pointer ${className}`}
+      className={`relative group cursor-pointer perspective ${className}`}
       onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
       onClick={() => link && window.open(link, '_blank')}
+      style={{
+        transformStyle: 'preserve-3d' as const,
+        transform: `perspective(1000px) rotateX(${tiltStyle.rotateX}deg) rotateY(${tiltStyle.rotateY}deg)`,
+        transition: isHovered ? 'none' : 'transform 500ms ease-out',
+      }}
     >
       {/* Card Background */}
       <motion.div
-        className="absolute inset-0 bg-gradient-to-br from-slate-700/20 to-slate-900/40 rounded-2xl border border-white/10 group-hover:border-white/20 transition-colors duration-300"
+        className="absolute inset-0 bg-white rounded-2xl border border-[#F0D5C0] group-hover:border-[#E8472E] transition-colors duration-300"
         animate={{
           boxShadow: isHovered
-            ? '0 20px 60px rgba(255, 255, 255, 0.15)'
-            : '0 10px 30px rgba(0, 0, 0, 0.3)',
+            ? '0 20px 60px rgba(232, 71, 46, 0.2)'
+            : '0 10px 30px rgba(0, 0, 0, 0.05)',
         }}
       />
 
@@ -54,7 +79,7 @@ export function ProjectCard({
           <motion.h3
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
-            className="text-2xl font-bold text-white mb-2"
+            className="text-2xl font-bold text-[#1C1C1C] mb-2"
           >
             {title}
           </motion.h3>
@@ -62,7 +87,7 @@ export function ProjectCard({
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ delay: 0.1 }}
-            className="text-slate-300 text-sm leading-relaxed"
+            className="text-[#888888] text-sm leading-relaxed"
           >
             {description}
           </motion.p>

@@ -8,6 +8,9 @@ import { TypingEffect } from '@/components/typing-effect';
 import { SkillsSection } from '@/components/skills-section';
 import { AboutSection } from '@/components/about-section';
 import { ContactSection } from '@/components/contact-section';
+import { CertificatesSection } from '@/components/certificates-section';
+import { BackToTopButton } from '@/components/back-to-top-button';
+import { sectionVariants, staggerContainer, staggerItem, viewportConfig } from '@/lib/animations';
 
 const projects = [
   {
@@ -68,14 +71,6 @@ export default function Home() {
       {/* Navbar */}
       <Navbar />
 
-      {/* Spotlight Effect */}
-      <Spotlight className="opacity-50" />
-
-      {/* Grid Background */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-grid-pattern opacity-5" />
-      </div>
-
       {/* Content */}
       <div className="relative z-10">
         {/* Hero Section */}
@@ -86,10 +81,10 @@ export default function Home() {
             transition={{ duration: 0.8, ease: 'easeOut' }}
             className="text-center mb-12 max-w-4xl mx-auto"
           >
-            <p className="text-blue-400 text-lg font-semibold mb-4">Welcome to my portfolio</p>
-            <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 text-balance">
+            <p className="text-[#E8472E] text-lg font-semibold mb-4">Welcome to my portfolio</p>
+            <h1 className="text-5xl md:text-7xl font-bold text-[#1C1C1C] mb-6 text-balance">
               I&apos;m a{' '}
-              <span className="bg-gradient-to-r from-blue-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#E8472E] to-[#F5A623] bg-clip-text text-transparent">
                 <TypingEffect
                   texts={['Full-Stack Developer', 'Creative Coder', 'Problem Solver']}
                   speed={50}
@@ -97,7 +92,7 @@ export default function Home() {
                 />
               </span>
             </h1>
-            <p className="text-lg md:text-xl text-slate-400 text-balance max-w-3xl mx-auto leading-relaxed">
+            <p className="text-lg md:text-xl text-[#888888] text-balance max-w-3xl mx-auto leading-relaxed">
               Let me introduce myself, my name is Rifki Muhammad Fadhil, a full-stack developer from Cianjur, Indonesia. I specialize in building scalable web applications, mobile solutions, and creating exceptional digital experiences with modern technologies.
             </p>
 
@@ -112,13 +107,13 @@ export default function Home() {
                 href="#contact"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="px-8 py-4 bg-gradient-to-r from-blue-500 to-cyan-500 text-white font-semibold rounded-lg hover:from-blue-600 hover:to-cyan-600 transition-all duration-300 shadow-lg hover:shadow-blue-500/50"
+                className="px-8 py-4 bg-[#E8472E] text-white font-semibold rounded-lg hover:bg-[#c73d27] transition-all duration-300 shadow-lg hover:shadow-[#E8472E]/50"
               >
                 Hire Me
               </motion.a>
 
               <div className="flex items-center gap-4">
-                <span className="text-slate-400 text-sm">Follow me:</span>
+                <span className="text-[#888888] text-sm">Follow me:</span>
                 <div className="flex gap-3">
                   {[
                     {
@@ -156,7 +151,7 @@ export default function Home() {
                       rel="noopener noreferrer"
                       whileHover={{ scale: 1.2, y: -3 }}
                       whileTap={{ scale: 0.95 }}
-                      className="p-3 rounded-lg bg-white/5 border border-white/10 hover:border-blue-400/50 hover:bg-blue-400/10 text-slate-300 hover:text-blue-400 transition-all duration-300"
+                      className="p-3 rounded-lg bg-white border border-[#F0D5C0] hover:border-[#E8472E] hover:bg-[rgba(232,71,46,0.08)] text-[#1C1C1C] hover:text-[#E8472E] transition-all duration-300"
                     >
                       {social.icon}
                     </motion.a>
@@ -173,9 +168,9 @@ export default function Home() {
             className="absolute bottom-12"
           >
             <div className="flex flex-col items-center gap-2">
-              <span className="text-sm text-slate-400">Scroll to explore</span>
+              <span className="text-sm text-[#888888]">Scroll to explore</span>
               <svg
-                className="w-6 h-6 text-slate-400"
+                className="w-6 h-6 text-[#888888]"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -204,26 +199,26 @@ export default function Home() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
+              viewport={viewportConfig}
               className="text-center mb-16"
             >
-              <h2 className="text-4xl md:text-5xl font-bold text-white mb-4 text-balance">
+              <h2 className="text-4xl md:text-5xl font-bold text-[#1C1C1C] mb-4 text-balance">
                 Featured Projects
               </h2>
-              <p className="text-slate-400 text-lg max-w-2xl mx-auto">
+              <p className="text-[#888888] text-lg max-w-2xl mx-auto">
                 A selection of innovative projects built with cutting-edge technologies and modern development practices.
               </p>
             </motion.div>
 
             <motion.div
-              variants={container}
+              variants={staggerContainer}
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, amount: 0.1 }}
+              viewport={viewportConfig}
               className="grid grid-cols-1 md:grid-cols-3 gap-8"
             >
               {projects.map((project) => (
-                <motion.div key={project.id} variants={item}>
+                <motion.div key={project.id} variants={staggerItem}>
                   <ProjectCard
                     title={project.title}
                     description={project.description}
@@ -239,14 +234,20 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Certificates Section */}
+        <CertificatesSection />
+
         {/* Contact Section */}
         <ContactSection />
 
         {/* Footer */}
-        <footer className="py-8 px-4 border-t border-white/10 text-center text-slate-400 text-sm">
+        <footer className="py-8 px-4 border-t border-[#F0D5C0] text-center text-[#888888] text-sm">
           <p>© 2024 Rifki Muhammad Fadhil. All rights reserved.</p>
         </footer>
       </div>
+
+      {/* Back to Top Button */}
+      <BackToTopButton />
     </main>
   );
 }

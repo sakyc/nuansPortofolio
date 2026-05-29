@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { staggerContainer, staggerItem, viewportConfig } from '@/lib/animations';
 
 export function ContactSection() {
   const [formData, setFormData] = useState({
@@ -31,24 +32,30 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-20 px-4 md:px-8 bg-gradient-to-b from-background to-slate-950/50">
+    <section id="contact" className="py-20 px-4 md:px-8 bg-background">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
+          viewport={viewportConfig}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4 text-balance">
+          <h2 className="text-4xl md:text-5xl font-bold text-[#1C1C1C] mb-4 text-balance">
             Let&apos;s Work Together
           </h2>
-          <p className="text-slate-400 text-lg max-w-2xl mx-auto">
+          <p className="text-[#888888] text-lg max-w-2xl mx-auto">
             Ready to bring your ideas to life? Get in touch and let&apos;s create something amazing together.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportConfig}
+          className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12"
+        >
           {/* Contact Info Cards */}
           {[
             {
@@ -69,32 +76,29 @@ export function ContactSection() {
               value: 'Cianjur, Indonesia',
               link: '#',
             },
-          ].map((contact, index) => (
+          ].map((contact) => (
             <motion.a
               key={contact.label}
               href={contact.link}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className="group backdrop-blur-md bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-white/20 hover:bg-white/10 transition-all duration-300 text-center cursor-pointer"
+              variants={staggerItem}
+              className="group backdrop-blur-md bg-white border border-[#F0D5C0] rounded-2xl p-6 hover:border-[#E8472E] hover:shadow-lg hover:shadow-[#E8472E]/10 transition-all duration-300 text-center cursor-pointer"
             >
               <div className="text-4xl mb-4">{contact.icon}</div>
-              <h3 className="text-xl font-semibold text-white mb-2">{contact.label}</h3>
-              <p className="text-slate-400 group-hover:text-slate-300 transition-colors">
+              <h3 className="text-xl font-semibold text-[#1C1C1C] mb-2">{contact.label}</h3>
+              <p className="text-[#888888] group-hover:text-[#E8472E] transition-colors">
                 {contact.value}
               </p>
             </motion.a>
           ))}
-        </div>
+        </motion.div>
 
         {/* Contact Form */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="max-w-2xl mx-auto backdrop-blur-md bg-white/5 border border-white/10 rounded-3xl p-8 md:p-12"
+          viewport={viewportConfig}
+          className="max-w-2xl mx-auto backdrop-blur-md bg-white border border-[#F0D5C0] rounded-3xl p-8 md:p-12"
         >
           {submitted ? (
             <motion.div
@@ -103,13 +107,13 @@ export function ContactSection() {
               className="text-center py-8"
             >
               <div className="text-5xl mb-4">✨</div>
-              <h3 className="text-2xl font-bold text-white mb-2">Message Sent!</h3>
-              <p className="text-slate-400">Thank you for reaching out. I&apos;ll get back to you soon!</p>
+              <h3 className="text-2xl font-bold text-[#1C1C1C] mb-2">Message Sent!</h3>
+              <p className="text-[#888888]">Thank you for reaching out. I&apos;ll get back to you soon!</p>
             </motion.div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
-                <label htmlFor="name" className="block text-sm font-medium text-slate-300 mb-2">
+                <label htmlFor="name" className="block text-sm font-medium text-[#1C1C1C] mb-2">
                   Your Name
                 </label>
                 <input
@@ -119,13 +123,13 @@ export function ContactSection() {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-slate-500 focus:outline-none focus:border-white/40 focus:ring-1 focus:ring-white/20 transition-all"
+                  className="w-full px-4 py-3 rounded-lg bg-[#FDF6F0] border border-[#F0D5C0] text-[#1C1C1C] placeholder-[#888888] focus:outline-none focus:border-[#E8472E] focus:ring-1 focus:ring-[#E8472E] transition-all"
                   placeholder="John Doe"
                 />
               </div>
 
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-slate-300 mb-2">
+                <label htmlFor="email" className="block text-sm font-medium text-[#1C1C1C] mb-2">
                   Your Email
                 </label>
                 <input
@@ -135,13 +139,13 @@ export function ContactSection() {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-slate-500 focus:outline-none focus:border-white/40 focus:ring-1 focus:ring-white/20 transition-all"
+                  className="w-full px-4 py-3 rounded-lg bg-[#FDF6F0] border border-[#F0D5C0] text-[#1C1C1C] placeholder-[#888888] focus:outline-none focus:border-[#E8472E] focus:ring-1 focus:ring-[#E8472E] transition-all"
                   placeholder="john@example.com"
                 />
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-sm font-medium text-slate-300 mb-2">
+                <label htmlFor="message" className="block text-sm font-medium text-[#1C1C1C] mb-2">
                   Your Message
                 </label>
                 <textarea
@@ -151,7 +155,7 @@ export function ContactSection() {
                   onChange={handleChange}
                   required
                   rows={5}
-                  className="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-slate-500 focus:outline-none focus:border-white/40 focus:ring-1 focus:ring-white/20 transition-all resize-none"
+                  className="w-full px-4 py-3 rounded-lg bg-[#FDF6F0] border border-[#F0D5C0] text-[#1C1C1C] placeholder-[#888888] focus:outline-none focus:border-[#E8472E] focus:ring-1 focus:ring-[#E8472E] transition-all resize-none"
                   placeholder="Tell me about your project..."
                 />
               </div>
@@ -160,7 +164,7 @@ export function ContactSection() {
                 type="submit"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="w-full px-6 py-3 bg-gradient-to-r from-blue-500 to-cyan-500 text-white font-semibold rounded-lg hover:from-blue-600 hover:to-cyan-600 transition-all duration-300 shadow-lg hover:shadow-blue-500/50"
+                className="w-full px-6 py-3 bg-gradient-to-r from-[#E8472E] to-[#F5A623] text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-[#E8472E]/50 transition-all duration-300"
               >
                 Send Message
               </motion.button>

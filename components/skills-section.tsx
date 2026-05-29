@@ -6,24 +6,45 @@ import { staggerContainer, staggerItem, viewportConfig } from '@/lib/animations'
 const skillCategories = [
   {
     title: 'Frontend',
-    skills: ['HTML', 'CSS', 'JavaScript', 'React', 'Vue.js', 'Next.js', 'Tailwind CSS'],
+    skills: [
+      { name: 'React', icon: '⚛️' },
+      { name: 'Next.js', icon: '▲' },
+      { name: 'Vue.js', icon: '💚' },
+      { name: 'TypeScript', icon: '📘' },
+      { name: 'Tailwind CSS', icon: '🎨' },
+      { name: 'JavaScript', icon: '⚡' },
+    ],
     color: 'from-[#E8472E] to-[#F5A623]',
   },
   {
     title: 'Backend',
-    skills: ['PHP/Laravel', 'Express.js', 'Node.js', 'Python', 'MySQL', 'Sequelize'],
+    skills: [
+      { name: 'Node.js', icon: '🟢' },
+      { name: 'Express.js', icon: '📦' },
+      { name: 'Laravel', icon: '🐘' },
+      { name: 'Python', icon: '🐍' },
+      { name: 'PostgreSQL', icon: '🗄️' },
+      { name: 'MySQL', icon: '🔗' },
+    ],
     color: 'from-[#F5A623] to-[#E8472E]',
   },
   {
     title: 'Others',
-    skills: ['Flutter (Mobile)', 'Video Editing', 'UI/UX Design'],
+    skills: [
+      { name: 'Flutter', icon: '📱' },
+      { name: 'Firebase', icon: '🔥' },
+      { name: 'Git', icon: '🌳' },
+      { name: 'UI/UX', icon: '🎭' },
+      { name: 'Figma', icon: '✨' },
+      { name: 'Docker', icon: '🐳' },
+    ],
     color: 'from-[#E8472E] to-[#F5A623]',
   },
 ];
 
 export function SkillsSection() {
   return (
-    <section id="skills" className="py-20 px-4 md:px-8 bg-background">
+    <section id="skills" className="py-20 px-4 md:px-8">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -36,7 +57,7 @@ export function SkillsSection() {
             Technical Skills
           </h2>
           <p className="text-[#888888] text-lg max-w-2xl mx-auto">
-            A diverse tech stack covering full-stack development, mobile apps, and creative design.
+            A comprehensive toolkit spanning full-stack development, mobile apps, and modern web technologies.
           </p>
         </motion.div>
 
@@ -53,7 +74,7 @@ export function SkillsSection() {
               variants={staggerItem}
               className="backdrop-blur-md bg-white border border-[#F0D5C0] rounded-2xl p-8 hover:border-[#E8472E] hover:shadow-lg hover:shadow-[#E8472E]/10 transition-all duration-300 hover:bg-[rgba(232,71,46,0.02)]"
             >
-              <h3 className={`text-2xl font-bold bg-gradient-to-r ${category.color} bg-clip-text text-transparent mb-6`}>
+              <h3 className={`text-2xl font-bold bg-gradient-to-r ${category.color} bg-clip-text text-transparent mb-8`}>
                 {category.title}
               </h3>
               <motion.div
@@ -61,16 +82,18 @@ export function SkillsSection() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={viewportConfig}
-                className="space-y-3"
+                className="flex flex-wrap gap-3"
               >
                 {category.skills.map((skill) => (
                   <motion.div
-                    key={skill}
+                    key={skill.name}
                     variants={staggerItem}
-                    className="flex items-center gap-3"
+                    whileHover={{ scale: 1.1, y: -2 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="px-4 py-2 rounded-full bg-[rgba(232,71,46,0.08)] border border-[#E8472E]/30 hover:border-[#E8472E] hover:bg-[#E8472E]/15 text-[#1C1C1C] font-medium text-sm inline-flex items-center gap-2 transition-all cursor-default"
                   >
-                    <div className={`w-2 h-2 rounded-full bg-gradient-to-r ${category.color}`} />
-                    <span className="text-[#1C1C1C] font-medium">{skill}</span>
+                    <span className="text-base">{skill.icon}</span>
+                    {skill.name}
                   </motion.div>
                 ))}
               </motion.div>
